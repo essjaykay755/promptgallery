@@ -9,17 +9,31 @@ interface HeroProps {
 
 const Hero: React.FC<HeroProps> = ({ searchQuery, setSearchQuery }) => {
   return (
-    <div className="relative pt-32 pb-12 sm:pt-48 sm:pb-24 overflow-hidden">
+    <div className="relative pt-52 pb-12 sm:pt-68 sm:pb-24 overflow-hidden">
       
       {/* Background Elements */}
-      <div className="absolute inset-0 z-0 pointer-events-none">
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full max-w-7xl opacity-50 dark:opacity-30">
-            <div className="absolute top-[5%] left-[5%] w-[400px] h-[400px] bg-brand-500/30 rounded-full blur-[120px] animate-blob"></div>
-            <div className="absolute top-[10%] right-[5%] w-[350px] h-[350px] bg-secondary-500/30 rounded-full blur-[120px] animate-blob animation-delay-2000"></div>
-            <div className="absolute bottom-[10%] left-[20%] w-[450px] h-[450px] bg-indigo-500/20 rounded-full blur-[120px] animate-blob animation-delay-4000"></div>
+      <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
+          {/* Moving Grid */}
+          <div className="absolute inset-0 opacity-[0.03] dark:opacity-[0.05]"
+               style={{
+                   backgroundImage: `linear-gradient(#6366f1 1px, transparent 1px), linear-gradient(90deg, #6366f1 1px, transparent 1px)`,
+                   backgroundSize: '40px 40px',
+               }}>
+             <div className="absolute inset-0 animate-grid"></div>
           </div>
-          {/* Grid Pattern */}
-          <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-30 brightness-100 dark:brightness-50 mix-blend-overlay"></div>
+          
+          {/* Gradient Mesh / Blobs with Float Animation */}
+          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full max-w-7xl opacity-40 dark:opacity-20">
+            <div className="absolute top-[-10%] left-[10%] w-[500px] h-[500px] bg-brand-500/30 rounded-full blur-[100px] animate-float"></div>
+            <div className="absolute top-[20%] right-[0%] w-[400px] h-[400px] bg-secondary-500/30 rounded-full blur-[100px] animate-float" style={{ animationDelay: '2s' }}></div>
+            <div className="absolute bottom-[0%] left-[20%] w-[600px] h-[600px] bg-indigo-500/20 rounded-full blur-[120px] animate-float" style={{ animationDelay: '4s' }}></div>
+          </div>
+
+          {/* Noise Overlay */}
+          <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 brightness-100 dark:brightness-50 mix-blend-overlay"></div>
+          
+          {/* Fade out bottom */}
+          <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-gray-50 via-gray-50/0 to-transparent dark:from-dark-900 dark:via-dark-900/0"></div>
       </div>
 
       <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center z-10">

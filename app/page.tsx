@@ -8,6 +8,9 @@ import PromptModal from '@/components/PromptModal';
 import SubmitModal from '@/components/SubmitModal';
 import AuthModal from '@/components/AuthModal';
 import ProfilePage from '@/components/ProfilePage';
+import PrivacyPage from '@/components/PrivacyPage';
+import TermsPage from '@/components/TermsPage';
+import AboutPage from '@/components/AboutPage';
 import { MOCK_PROMPTS } from '@/constants';
 import { Prompt, Theme, User } from '@/types';
 import { SlidersHorizontal, ArrowUpRight, Search, ArrowUp, Twitter, Github, Instagram, ArrowRight, Globe } from 'lucide-react';
@@ -25,7 +28,7 @@ export default function Home() {
   const [showBackToTop, setShowBackToTop] = useState(false);
 
   // Navigation State
-  const [currentView, setCurrentView] = useState<'home' | 'profile'>('home');
+  const [currentView, setCurrentView] = useState<'home' | 'profile' | 'privacy' | 'terms' | 'about'>('home');
 
   // Auth State
   const [user, setUser] = useState<User | null>(null);
@@ -69,7 +72,7 @@ export default function Home() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleNavigate = (view: 'home' | 'profile') => {
+  const handleNavigate = (view: 'home' | 'profile' | 'privacy' | 'terms' | 'about') => {
     setCurrentView(view);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -122,7 +125,7 @@ export default function Home() {
         user={user}
       />
 
-      <main className="flex-grow pt-20">
+      <main className={`flex-grow ${currentView !== 'home' ? 'pt-20' : ''}`}>
         {currentView === 'home' && (
           <>
             <Hero searchQuery={searchQuery} setSearchQuery={setSearchQuery} />
@@ -193,6 +196,10 @@ export default function Home() {
              onPromptClick={setSelectedPrompt} 
            />
         )}
+
+        {currentView === 'privacy' && <PrivacyPage />}
+        {currentView === 'terms' && <TermsPage />}
+        {currentView === 'about' && <AboutPage />}
       </main>
 
       {/* Modern & Sleek Footer */}
@@ -205,23 +212,7 @@ export default function Home() {
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           
-          <div className="flex flex-col items-center mb-32">
-              <div className="w-16 h-16 rounded-[1.25rem] bg-brand-600 flex items-center justify-center text-white font-bold text-3xl shadow-2xl shadow-brand-600/30 mb-8 transform hover:rotate-6 transition-transform cursor-pointer">P</div>
-              <h3 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-6 text-center max-w-2xl tracking-tight leading-tight">
-                 Elevate your creative vision with the best AI prompts.
-              </h3>
-              <p className="text-gray-500 dark:text-gray-400 text-lg md:text-xl text-center max-w-xl mb-10 leading-relaxed">
-                 Join the elite circle of prompt engineers and artists defining the next era of visual storytelling.
-              </p>
-              <div className="flex flex-wrap justify-center gap-4">
-                 {!user ? (
-                   <Button size="lg" className="px-10 rounded-full shadow-brand-600/20" onClick={handleSignupOpen}>Join the Community</Button>
-                 ) : (
-                   <Button size="lg" className="px-10 rounded-full shadow-brand-600/20" onClick={() => setIsSubmitModalOpen(true)}>Share Your Art</Button>
-                 )}
-                 <Button variant="outline" size="lg" className="px-10 rounded-full border-gray-200 dark:border-dark-800">Explore Collection</Button>
-              </div>
-          </div>
+
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 pt-16 border-t border-gray-100 dark:border-dark-900/50">
              
@@ -258,8 +249,9 @@ export default function Home() {
 
           <div className="mt-40 pt-10 border-t border-gray-100 dark:border-dark-900/40 flex flex-col sm:flex-row justify-between items-center gap-8 text-xs font-semibold uppercase tracking-widest text-gray-400 dark:text-gray-600">
              <div className="flex items-center gap-8">
-                <a href="#" className="hover:text-gray-900 dark:hover:text-white transition-colors">Privacy</a>
-                <a href="#" className="hover:text-gray-900 dark:hover:text-white transition-colors">Terms</a>
+                <button onClick={() => handleNavigate('privacy')} className="hover:text-gray-900 dark:hover:text-white transition-colors">Privacy</button>
+                <button onClick={() => handleNavigate('terms')} className="hover:text-gray-900 dark:hover:text-white transition-colors">Terms</button>
+                <button onClick={() => handleNavigate('about')} className="hover:text-gray-900 dark:hover:text-white transition-colors">About</button>
              </div>
              <p>© 2024 PromptGallery • Designed for the Future</p>
              <div className="flex items-center gap-4">

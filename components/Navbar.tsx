@@ -11,7 +11,7 @@ interface NavbarProps {
   onLogin: () => void;
   onSignup: () => void;
   onLogout: () => void;
-  onNavigate: (view: 'home' | 'profile') => void;
+  onNavigate: (view: 'home' | 'profile' | 'privacy' | 'terms' | 'about') => void;
   user: User | null;
 }
 
@@ -37,7 +37,7 @@ const Navbar: React.FC<NavbarProps> = ({
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const handleNavClick = (view: 'home' | 'profile') => {
+  const handleNavClick = (view: 'home' | 'profile' | 'privacy' | 'terms' | 'about') => {
     onNavigate(view);
     setIsMobileMenuOpen(false);
     setIsProfileOpen(false);
@@ -56,10 +56,11 @@ const Navbar: React.FC<NavbarProps> = ({
             className="flex items-center flex-shrink-0 cursor-pointer group"
             onClick={() => handleNavClick('home')}
           >
-            <div className="w-10 h-10 rounded-xl bg-brand-600 flex items-center justify-center mr-3 shadow-lg shadow-brand-600/20 group-hover:scale-105 transition-transform duration-300">
-               <span className="text-white font-bold text-xl">P</span>
-            </div>
-            <span className="font-bold text-xl tracking-tight text-gray-900 dark:text-white">PromptGallery</span>
+            <img
+                src={theme === Theme.DARK ? "/logo-dark-mode.png" : "/logo-light-mode.png"}
+                alt="PromptGallery Logo"
+                className="h-10 w-auto group-hover:scale-105 transition-transform duration-300"
+            />
           </div>
 
           {/* Desktop Actions */}
